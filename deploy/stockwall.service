@@ -1,0 +1,25 @@
+[Unit]
+Description=Stock Price Wall - finviz-style market heatmap service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=stockwall
+Group=stockwall
+WorkingDirectory=/opt/stockpricewall
+ExecStart=/opt/stockpricewall/.venv/bin/python -m app.main
+Restart=on-failure
+RestartSec=15
+Environment=PYTHONUNBUFFERED=1
+Environment=STOCKWALL_PORT=8001
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/stockpricewall/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

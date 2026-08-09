@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="300">
+  <title>Stock Price Wall</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #17181c; color: #bec3cd;
+           font: 13px/1.4 Arial, sans-serif; }
+    header { display: flex; align-items: baseline; gap: 1em; padding: 8px 14px; }
+    header h1 { font-size: 15px; margin: 0; color: #e8eaef; }
+    header .meta { color: #7c8394; }
+    header a { color: #7c8394; }
+    main { padding: 0 8px 8px; }
+    svg { width: 100%; height: auto; display: block; }
+    .tile:hover rect { filter: brightness(1.35); }
+    .tile text { pointer-events: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Stock Price Wall</h1>
+    <span class="meta">{{ count }} stocks &middot; updated {{ generated }}
+      ({{ age_min }} min ago)</span>
+    <a href="/map.png?palette=acep7">e-paper png</a>
+    <a href="/api/snapshot.json">json</a>
+  </header>
+  <main>{{ svg | safe }}</main>
+</body>
+</html>
