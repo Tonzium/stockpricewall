@@ -1,5 +1,8 @@
 .venv/
 __pycache__/
 *.pyc
-data/
+# Runtime data is ignored, but the directory itself is tracked: the systemd
+# unit's ReadWritePaths needs it to exist before the service can start.
+data/*
+!data/.gitkeep
 config.toml

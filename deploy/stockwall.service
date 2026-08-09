@@ -12,12 +12,23 @@ ExecStart=/opt/stockpricewall/.venv/bin/python -m app.main
 Restart=on-failure
 RestartSec=15
 Environment=PYTHONUNBUFFERED=1
+# Port 8000 is taken by the homelab webapp on the shared container.
 Environment=STOCKWALL_PORT=8001
+# yfinance caches timezones and its Yahoo cookie/crumb under $XDG_CACHE_HOME.
+# Point it inside data/ (the only writable path below) or it re-negotiates the
+# cookie and re-fetches tz metadata on every refresh cycle.
+Environment=XDG_CACHE_HOME=/opt/stockpricewall/data/cache
 
 # Hardening
 NoNewPrivileges=true
 ProtectSystem=strict
+# ProtectHome=true makes /root and /home appear empty inside the namespace.
+# uv's managed Python must therefore live outside a home directory, hence
+# UV_PYTHON_INSTALL_DIR=/opt/uv-python in INSTALL.md. Symptom if it doesn't:
+# ExecStart fails with 203/EXEC even though the binary exists in your shell.
 ProtectHome=true
+# Must already exist before the service starts - systemd builds the mount
+# namespace before the app runs, so the app cannot create it itself.
 ReadWritePaths=/opt/stockpricewall/data
 PrivateTmp=true
 

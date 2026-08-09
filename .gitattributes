@@ -1,0 +1,5 @@
+# Shell scripts and systemd units are consumed on Linux. Force LF on checkout
+# so a Windows working copy can never produce CRLF endings, which break the
+# shebang ("bad interpreter: /usr/bin/env bash^M").
+*.sh text eol=lf
+*.service text eol=lf
