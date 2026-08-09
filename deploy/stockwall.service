@@ -14,6 +14,7 @@ RestartSec=15
 Environment=PYTHONUNBUFFERED=1
 # Port 8000 is taken by the homelab webapp on the shared container.
 Environment=STOCKWALL_PORT=8001
+Environment=STOCKWALL_EXTRA_TICKERS=SPCX,ASML,NOK
 # yfinance caches timezones and its Yahoo cookie/crumb under $XDG_CACHE_HOME.
 # Point it inside data/ (the only writable path below) or it re-negotiates the
 # cookie and re-fetches tz metadata on every refresh cycle.
